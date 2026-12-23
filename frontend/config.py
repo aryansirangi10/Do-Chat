@@ -14,6 +14,13 @@ class FrontendConfig:
     max_upload_mb: int = 25
     app_title: str = "DocChat"
     app_tagline: str = "Enterprise Agentic RAG Knowledge Intelligence"
+    local_no_login: bool = False
+    local_auto_email: str = ""
+    local_auto_password: str = ""
+
+
+def _parse_bool(value: str | None) -> bool:
+    return (value or "").strip().lower() in {"1", "true", "yes", "on"}
 
 
 def load_frontend_config() -> FrontendConfig:
@@ -26,4 +33,7 @@ def load_frontend_config() -> FrontendConfig:
     return FrontendConfig(
         api_base_url=base_url,
         max_upload_mb=max_mb,
+        local_no_login=_parse_bool(os.getenv("DOCHAT_FRONTEND_NO_LOGIN")),
+        local_auto_email=os.getenv("DOCHAT_FRONTEND_LOCAL_EMAIL", "").strip(),
+        local_auto_password=os.getenv("DOCHAT_FRONTEND_LOCAL_PASSWORD", ""),
     )

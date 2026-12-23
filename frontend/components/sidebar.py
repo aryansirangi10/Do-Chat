@@ -29,6 +29,7 @@ def render_sidebar(
     chat_api: ChatAPI,
     documents_count: int,
     conversations: list[dict[str, Any]],
+    hide_logout: bool = False,
 ) -> None:
     with st.sidebar:
         st.title("DocChat")
@@ -111,7 +112,7 @@ def render_sidebar(
         st.caption(safe_plain_text(user.get("email", "")))
         st.caption(f"Role: {safe_plain_text(st.session_state.get('active_role', 'viewer')).upper()}")
 
-        if st.button("Sign out", use_container_width=True, key="sidebar_logout"):
+        if not hide_logout and st.button("Sign out", use_container_width=True, key="sidebar_logout"):
             rt = st.session_state.get("refresh_token")
             if rt:
                 with contextlib.suppress(APIError):

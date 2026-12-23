@@ -83,6 +83,41 @@ def main() -> None:
     )
 
     if not is_authenticated(st.session_state):
+        if (
+            config.local_no_login
+            and config.local_auto_email
+            and config.local_auto_password
+        ):
+            try:
+                pair = auth_api.login(
+                    email=config.local_auto_email,
+                    password=config.local_auto_password,
+                )
+            except APIError as login_exc:
+                if login_exc.status_code == 401:
+                    try:
+                        pair = auth_api.register(
+                            email=config.local_auto_email,
+                            password=config.local_auto_password,
+                            display_name="Local User",
+                            workspace_name="Default Workspace",
+                        )
+                    except APIError as reg_exc:
+                        render_error_banner(
+                            reg_exc.message,
+                            error_code=reg_exc.error_code,
+                            request_id=reg_exc.request_id,
+                        )
+                        return
+                else:
+                    render_error_banner(
+                        login_exc.message,
+                        error_code=login_exc.error_code,
+                        request_id=login_exc.request_id,
+                    )
+                    return
+            store_token_pair(st.session_state, pair)
+            st.rerun()
         if st.session_state.get("auth_mode") == "register":
             render_register_view(auth_api)
         else:
@@ -123,6 +158,7 @@ def main() -> None:
         chat_api=chat_api,
         documents_count=len(documents),
         conversations=conversations,
+        hide_logout=config.local_no_login,
     )
 
     page = st.session_state.get("current_page", "dashboard")
