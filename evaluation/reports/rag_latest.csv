@@ -1,0 +1,13 @@
+qa_id,category,faithfulness_lexical,answer_relevancy_lexical,fact_completeness,citation_correctness,citation_precision,citation_recall,context_consistency,latency_ms
+qa_01,direct_factual,1.0,0.0,1.0,1.0,1.0,1.0,1.0,62.594
+qa_02,direct_factual,1.0,0.6667,1.0,1.0,1.0,1.0,1.0,0.561
+qa_03,multi_page,0.8571,0.125,1.0,1.0,1.0,1.0,1.0,0.471
+qa_04,table,0.7273,0.5,1.0,1.0,1.0,1.0,1.0,0.428
+qa_05,table,0.8889,0.6,1.0,1.0,1.0,1.0,1.0,0.422
+qa_06,direct_factual,0.9231,0.6,1.0,1.0,1.0,1.0,1.0,0.409
+qa_07,multi_chunk,0.8667,0.2222,0.6667,1.0,1.0,1.0,1.0,0.428
+qa_08,multi_pdf,0.6471,0.2857,1.0,1.0,1.0,1.0,0.5,0.42
+qa_09,ambiguous,0.6154,0.5,1.0,1.0,1.0,1.0,0.5,0.418
+qa_10,citation_verification,0.875,0.125,1.0,1.0,1.0,1.0,1.0,0.409
+qa_11,unanswerable,1.0,1.0,,1.0,1.0,1.0,1.0,0.395
+qa_12,unanswerable,1.0,1.0,,1.0,1.0,1.0,1.0,0.39

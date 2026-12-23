@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+permissions:
+  contents: read
+
+jobs:
+  # Stage 1: Lint, migrations, dataset validation, tests & deterministic retrieval eval
+  validate-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: dochat
+          POSTGRES_PASSWORD: dochat_ci_password
+          POSTGRES_DB: dochat
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DOCHAT_DB_URL: postgresql+psycopg://dochat:dochat_ci_password@127.0.0.1:5432/dochat
+      DOCHAT_TEST_DB_URL: postgresql+psycopg://dochat:dochat_ci_password@127.0.0.1:5432/dochat
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v5.4.1
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install dependencies
+        run: uv pip install --system -e ".[dev,ocr]"
+      - name: Run Ruff lint
+        run: ruff check backend frontend evaluation tests
+      - name: Validate Alembic migrations (upgrade/downgrade/upgrade)
+        run: alembic upgrade head && alembic downgrade -1 && alembic upgrade head
+      - name: Validate evaluation datasets & generate sample PDFs
+        run: |
+          python -m evaluation.datasets.build_sample_pdfs
+          python -c "from evaluation.datasets.loader import load_golden_qa, load_retrieval_ground_truth; assert len(load_retrieval_ground_truth('evaluation/datasets/retrieval_ground_truth.jsonl')) >= 10; assert len(load_golden_qa('evaluation/datasets/golden_qa.jsonl')) >= 10"
+      - name: Run full regression suite (unit + integration + real Postgres/pgvector/RLS)
+        run: pytest --cov=backend.app --cov=frontend --cov=evaluation --cov-report=term-missing --junitxml=pytest-report.xml
+      - name: Run deterministic retrieval regression evaluation
+        run: python -m evaluation.runners.retrieval_runner --config evaluation/configs/evaluation.yaml
+      - name: Upload test & evaluation artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ci-failure-artifacts
+          path: |
+            pytest-report.xml
+            evaluation/reports/
+
+  # Stage 2: Build Docker images & validate Compose configuration
+  docker-build:
+    needs: validate-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
+      - name: Validate Docker Compose configuration
+        env:
+          POSTGRES_USER: dochat
+          POSTGRES_PASSWORD: ci_placeholder_only_not_used
+          POSTGRES_DB: dochat
+          DOCHAT_AUTH_JWT_SECRET_KEY: ci_only_placeholder_secret_with_at_least_32_characters
+        run: docker compose config --quiet
+      - name: Build backend image
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: false
+          load: true
+          tags: dochat-backend:ci
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+      - name: Build frontend image
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        with:
+          context: .
+          file: frontend/Dockerfile
+          push: false
+          load: true
+          tags: dochat-frontend:ci
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend
+      - name: Scan frontend image with Trivy (advisory report — never suppresses CVEs)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        continue-on-error: true
+        with:
+          image-ref: dochat-frontend:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: false
+          format: table
+      - name: Scan backend image with Trivy (advisory report — never suppresses CVEs)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        continue-on-error: true
+        with:
+          image-ref: dochat-backend:ci
+          severity: HIGH,CRITICAL
+          ignore-unfixed: false
+          format: table
+
+  # Stage 3: Publish images to GHCR ONLY on main pushes or version tags
+  publish-ghcr:
+    needs: docker-build
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772 # v3.4.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
+      - name: Publish backend (linux/amd64,linux/arm64)
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        with:
+          context: .
+          file: backend/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/dochat-backend:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/dochat-backend:${{ github.ref_name }}
+      - name: Publish frontend (linux/amd64,linux/arm64)
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        with:
+          context: .
+          file: frontend/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/dochat-frontend:${{ github.sha }}
+            ghcr.io/${{ github.repository_owner }}/dochat-frontend:${{ github.ref_name }}
+
+  # Stage 4: Optional deployment placeholder — manually gated only (no auto deploy on PRs)
+  deploy-production:
+    needs: publish-ghcr
+    if: startsWith(github.ref, 'refs/tags/v')
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deployment handoff note
+        run: echo "Images published for ${{ github.ref_name }}. Configure your cloud deployment step here."

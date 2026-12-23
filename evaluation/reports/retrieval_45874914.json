@@ -1,0 +1,2733 @@
+{
+  "run_id": "retrieval_45874914",
+  "run_type": "retrieval_evaluation",
+  "data_origin": "synthetic_golden_dataset",
+  "dataset_version": "synthetic_golden_v1.0",
+  "dataset_checksum_sha256": "7318d6fd4c3ce5e7905475f43ee0244b65dfa95bf15b3eb74bc4caf62f84e3ca",
+  "query_count": 10,
+  "chunk_count": 9,
+  "embedder_model": "deterministic_hash_384",
+  "reranker_model": "deterministic_lexical_reranker_v1",
+  "postgres_status": "measured_live_postgres_pgvector",
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "timestamp_utc": "2026-12-22T14:39:15.597738+00:00"
+  },
+  "ingestion_timings": {
+    "pdf_count": 3.0,
+    "chunk_count": 9.0,
+    "extraction_ms": 54.278,
+    "chunking_ms": 0.282
+  },
+  "config_snapshot": {
+    "dataset": {
+      "version": "synthetic_golden_v1.0",
+      "origin": "synthetic_authored_for_evaluation",
+      "sample_documents_dir": "evaluation/datasets/sample_documents",
+      "golden_qa_path": "evaluation/datasets/golden_qa.jsonl",
+      "retrieval_ground_truth_path": "evaluation/datasets/retrieval_ground_truth.jsonl"
+    },
+    "reproducibility": {
+      "random_seed": 42,
+      "workspace_id": "ws_eval_synthetic"
+    },
+    "retrieval": {
+      "top_k": 5,
+      "k_values": [
+        1,
+        3,
+        5
+      ],
+      "rrf_k": 60,
+      "dense_weight": 0.6,
+      "bm25_weight": 0.4,
+      "embedder": "deterministic_tfidf_384",
+      "embedding_dimension": 384,
+      "enable_postgres_comparison": true,
+      "postgres_url_env": "DOCHAT_TEST_DB_URL",
+      "default_postgres_url": "postgresql+psycopg://dochat:dochat_dev_password@127.0.0.1:5433/dochat"
+    },
+    "rag": {
+      "llm_mode": "deterministic_oracle",
+      "judge_mode": "disabled",
+      "max_retrieval_retries": 2,
+      "max_generation_retries": 1
+    },
+    "benchmark": {
+      "iterations": 20,
+      "warmup_iterations": 3
+    },
+    "output": {
+      "reports_dir": "evaluation/reports"
+    }
+  },
+  "strategies": [
+    {
+      "strategy": "dense_faiss",
+      "metrics": {
+        "mrr": 0.9,
+        "precision@1": 0.8,
+        "recall@1": 0.6333,
+        "hit_rate@1": 0.8,
+        "ndcg@1": 0.8,
+        "precision@3": 0.4667,
+        "recall@3": 1.0,
+        "hit_rate@3": 1.0,
+        "ndcg@3": 0.9177,
+        "precision@5": 0.28,
+        "recall@5": 1.0,
+        "hit_rate@5": 1.0,
+        "ndcg@5": 0.9177
+      },
+      "latency": {
+        "count": 10,
+        "mean_ms": 0.28,
+        "median_ms": 0.038,
+        "p95_ms": 2.436,
+        "min_ms": 0.036,
+        "max_ms": 2.436,
+        "throughput_ops_per_sec": 3566.44
+      },
+      "per_query": [
+        {
+          "query_id": "ret_01",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.436
+        },
+        {
+          "query_id": "ret_02",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p2",
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.061
+        },
+        {
+          "query_id": "ret_03",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.042
+        },
+        {
+          "query_id": "ret_04",
+          "category": "table",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p3",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 0.039
+        },
+        {
+          "query_id": "ret_05",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 0.04
+        },
+        {
+          "query_id": "ret_06",
+          "category": "table",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.038
+        },
+        {
+          "query_id": "ret_07",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.038
+        },
+        {
+          "query_id": "ret_08",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.036
+        },
+        {
+          "query_id": "ret_09",
+          "category": "multi_chunk",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9639,
+            "5": 0.9639
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.038
+        },
+        {
+          "query_id": "ret_10",
+          "category": "multi_pdf",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.6
+          },
+          "recall_at_k": {
+            "1": 0.3333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9514,
+            "5": 0.9514
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.038
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "metrics": {
+        "mrr": 0.95,
+        "precision@1": 0.9,
+        "recall@1": 0.7333,
+        "hit_rate@1": 0.9,
+        "ndcg@1": 0.9,
+        "precision@3": 0.4667,
+        "recall@3": 1.0,
+        "hit_rate@3": 1.0,
+        "ndcg@3": 0.9546,
+        "precision@5": 0.28,
+        "recall@5": 1.0,
+        "hit_rate@5": 1.0,
+        "ndcg@5": 0.9546
+      },
+      "latency": {
+        "count": 10,
+        "mean_ms": 0.043,
+        "median_ms": 0.039,
+        "p95_ms": 0.065,
+        "min_ms": 0.035,
+        "max_ms": 0.065,
+        "throughput_ops_per_sec": 23328.13
+      },
+      "per_query": [
+        {
+          "query_id": "ret_01",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.065
+        },
+        {
+          "query_id": "ret_02",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p2",
+            "security_handbook.pdf:p3",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.05
+        },
+        {
+          "query_id": "ret_03",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.038
+        },
+        {
+          "query_id": "ret_04",
+          "category": "table",
+          "retrieved_keys": [
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p3",
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 0.035
+        },
+        {
+          "query_id": "ret_05",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.036
+        },
+        {
+          "query_id": "ret_06",
+          "category": "table",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.037
+        },
+        {
+          "query_id": "ret_07",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.04
+        },
+        {
+          "query_id": "ret_08",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p2",
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.036
+        },
+        {
+          "query_id": "ret_09",
+          "category": "multi_chunk",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9639,
+            "5": 0.9639
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.048
+        },
+        {
+          "query_id": "ret_10",
+          "category": "multi_pdf",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.6
+          },
+          "recall_at_k": {
+            "1": 0.3333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9514,
+            "5": 0.9514
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.045
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid_rrf_faiss_bm25",
+      "metrics": {
+        "mrr": 0.95,
+        "precision@1": 0.9,
+        "recall@1": 0.7333,
+        "hit_rate@1": 0.9,
+        "ndcg@1": 0.9,
+        "precision@3": 0.4667,
+        "recall@3": 1.0,
+        "hit_rate@3": 1.0,
+        "ndcg@3": 0.9546,
+        "precision@5": 0.28,
+        "recall@5": 1.0,
+        "hit_rate@5": 1.0,
+        "ndcg@5": 0.9546
+      },
+      "latency": {
+        "count": 10,
+        "mean_ms": 0.214,
+        "median_ms": 0.204,
+        "p95_ms": 0.287,
+        "min_ms": 0.187,
+        "max_ms": 0.287,
+        "throughput_ops_per_sec": 4670.62
+      },
+      "per_query": [
+        {
+          "query_id": "ret_01",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.287
+        },
+        {
+          "query_id": "ret_02",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p2",
+            "security_handbook.pdf:p3",
+            "q2_financials.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.253
+        },
+        {
+          "query_id": "ret_03",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.205
+        },
+        {
+          "query_id": "ret_04",
+          "category": "table",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p3",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 0.201
+        },
+        {
+          "query_id": "ret_05",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.198
+        },
+        {
+          "query_id": "ret_06",
+          "category": "table",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.192
+        },
+        {
+          "query_id": "ret_07",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.202
+        },
+        {
+          "query_id": "ret_08",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p2",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.187
+        },
+        {
+          "query_id": "ret_09",
+          "category": "multi_chunk",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9639,
+            "5": 0.9639
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.21
+        },
+        {
+          "query_id": "ret_10",
+          "category": "multi_pdf",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.6
+          },
+          "recall_at_k": {
+            "1": 0.3333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9514,
+            "5": 0.9514
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.206
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid_rrf_faiss_bm25_rerank",
+      "metrics": {
+        "mrr": 0.95,
+        "precision@1": 0.9,
+        "recall@1": 0.7333,
+        "hit_rate@1": 0.9,
+        "ndcg@1": 0.9,
+        "precision@3": 0.4667,
+        "recall@3": 1.0,
+        "hit_rate@3": 1.0,
+        "ndcg@3": 0.9546,
+        "precision@5": 0.28,
+        "recall@5": 1.0,
+        "hit_rate@5": 1.0,
+        "ndcg@5": 0.9546
+      },
+      "latency": {
+        "count": 10,
+        "mean_ms": 0.278,
+        "median_ms": 0.277,
+        "p95_ms": 0.296,
+        "min_ms": 0.265,
+        "max_ms": 0.296,
+        "throughput_ops_per_sec": 3596.04
+      },
+      "per_query": [
+        {
+          "query_id": "ret_01",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.29
+        },
+        {
+          "query_id": "ret_02",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p2",
+            "security_handbook.pdf:p3",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.296
+        },
+        {
+          "query_id": "ret_03",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.268
+        },
+        {
+          "query_id": "ret_04",
+          "category": "table",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p3",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 0.265
+        },
+        {
+          "query_id": "ret_05",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.267
+        },
+        {
+          "query_id": "ret_06",
+          "category": "table",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.273
+        },
+        {
+          "query_id": "ret_07",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.281
+        },
+        {
+          "query_id": "ret_08",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p2",
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.269
+        },
+        {
+          "query_id": "ret_09",
+          "category": "multi_chunk",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9639,
+            "5": 0.9639
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.29
+        },
+        {
+          "query_id": "ret_10",
+          "category": "multi_pdf",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.6
+          },
+          "recall_at_k": {
+            "1": 0.3333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9514,
+            "5": 0.9514
+          },
+          "mrr": 1.0,
+          "latency_ms": 0.283
+        }
+      ]
+    },
+    {
+      "strategy": "dense_pgvector",
+      "metrics": {
+        "mrr": 0.9,
+        "precision@1": 0.8,
+        "recall@1": 0.6333,
+        "hit_rate@1": 0.8,
+        "ndcg@1": 0.8,
+        "precision@3": 0.4667,
+        "recall@3": 1.0,
+        "hit_rate@3": 1.0,
+        "ndcg@3": 0.9177,
+        "precision@5": 0.28,
+        "recall@5": 1.0,
+        "hit_rate@5": 1.0,
+        "ndcg@5": 0.9177
+      },
+      "latency": {
+        "count": 10,
+        "mean_ms": 1.548,
+        "median_ms": 1.431,
+        "p95_ms": 2.712,
+        "min_ms": 1.127,
+        "max_ms": 2.712,
+        "throughput_ops_per_sec": 645.98
+      },
+      "per_query": [
+        {
+          "query_id": "ret_01",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.712
+        },
+        {
+          "query_id": "ret_02",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p2",
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.527
+        },
+        {
+          "query_id": "ret_03",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.456
+        },
+        {
+          "query_id": "ret_04",
+          "category": "table",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p3",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 1.695
+        },
+        {
+          "query_id": "ret_05",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 1.808
+        },
+        {
+          "query_id": "ret_06",
+          "category": "table",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.406
+        },
+        {
+          "query_id": "ret_07",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.24
+        },
+        {
+          "query_id": "ret_08",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.302
+        },
+        {
+          "query_id": "ret_09",
+          "category": "multi_chunk",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9639,
+            "5": 0.9639
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.208
+        },
+        {
+          "query_id": "ret_10",
+          "category": "multi_pdf",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.6
+          },
+          "recall_at_k": {
+            "1": 0.3333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9514,
+            "5": 0.9514
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.127
+        }
+      ]
+    },
+    {
+      "strategy": "postgres_fts",
+      "metrics": {
+        "mrr": 0.2,
+        "precision@1": 0.2,
+        "recall@1": 0.2,
+        "hit_rate@1": 0.2,
+        "ndcg@1": 0.2,
+        "precision@3": 0.0667,
+        "recall@3": 0.2,
+        "hit_rate@3": 0.2,
+        "ndcg@3": 0.2,
+        "precision@5": 0.04,
+        "recall@5": 0.2,
+        "hit_rate@5": 0.2,
+        "ndcg@5": 0.2
+      },
+      "latency": {
+        "count": 10,
+        "mean_ms": 1.172,
+        "median_ms": 1.118,
+        "p95_ms": 1.849,
+        "min_ms": 0.916,
+        "max_ms": 1.849,
+        "throughput_ops_per_sec": 852.9
+      },
+      "per_query": [
+        {
+          "query_id": "ret_01",
+          "category": "direct_factual",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "security_handbook.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 1.849
+        },
+        {
+          "query_id": "ret_02",
+          "category": "direct_factual",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "security_handbook.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 0.966
+        },
+        {
+          "query_id": "ret_03",
+          "category": "direct_factual",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 1.027
+        },
+        {
+          "query_id": "ret_04",
+          "category": "table",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 0.916
+        },
+        {
+          "query_id": "ret_05",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.25
+        },
+        {
+          "query_id": "ret_06",
+          "category": "table",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 1.262
+        },
+        {
+          "query_id": "ret_07",
+          "category": "direct_factual",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 1.182
+        },
+        {
+          "query_id": "ret_08",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 1.178
+        },
+        {
+          "query_id": "ret_09",
+          "category": "multi_chunk",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 1.036
+        },
+        {
+          "query_id": "ret_10",
+          "category": "multi_pdf",
+          "retrieved_keys": [],
+          "relevant_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0
+          },
+          "mrr": 0.0,
+          "latency_ms": 1.059
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid_rrf_pgvector_fts",
+      "metrics": {
+        "mrr": 0.95,
+        "precision@1": 0.9,
+        "recall@1": 0.7333,
+        "hit_rate@1": 0.9,
+        "ndcg@1": 0.9,
+        "precision@3": 0.4667,
+        "recall@3": 1.0,
+        "hit_rate@3": 1.0,
+        "ndcg@3": 0.9546,
+        "precision@5": 0.28,
+        "recall@5": 1.0,
+        "hit_rate@5": 1.0,
+        "ndcg@5": 0.9546
+      },
+      "latency": {
+        "count": 10,
+        "mean_ms": 2.735,
+        "median_ms": 2.605,
+        "p95_ms": 3.588,
+        "min_ms": 2.539,
+        "max_ms": 3.588,
+        "throughput_ops_per_sec": 365.67
+      },
+      "per_query": [
+        {
+          "query_id": "ret_01",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.78
+        },
+        {
+          "query_id": "ret_02",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p2",
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.592
+        },
+        {
+          "query_id": "ret_03",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.548
+        },
+        {
+          "query_id": "ret_04",
+          "category": "table",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p3",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 0.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 0.0,
+            "3": 0.6309,
+            "5": 0.6309
+          },
+          "mrr": 0.5,
+          "latency_ms": 2.539
+        },
+        {
+          "query_id": "ret_05",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.857
+        },
+        {
+          "query_id": "ret_06",
+          "category": "table",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p1",
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.686
+        },
+        {
+          "query_id": "ret_07",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1",
+            "rag_architecture.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.557
+        },
+        {
+          "query_id": "ret_08",
+          "category": "direct_factual",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p1",
+            "security_handbook.pdf:p2",
+            "q2_financials.pdf:p1",
+            "rag_architecture.pdf:p2",
+            "q2_financials.pdf:p2"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.3333,
+            "5": 0.2
+          },
+          "recall_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.58
+        },
+        {
+          "query_id": "ret_09",
+          "category": "multi_chunk",
+          "retrieved_keys": [
+            "rag_architecture.pdf:p2",
+            "security_handbook.pdf:p2",
+            "rag_architecture.pdf:p1",
+            "q2_financials.pdf:p1",
+            "security_handbook.pdf:p1"
+          ],
+          "relevant_keys": [
+            "rag_architecture.pdf:p1",
+            "rag_architecture.pdf:p2"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 0.6667,
+            "5": 0.4
+          },
+          "recall_at_k": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9639,
+            "5": 0.9639
+          },
+          "mrr": 1.0,
+          "latency_ms": 2.619
+        },
+        {
+          "query_id": "ret_10",
+          "category": "multi_pdf",
+          "retrieved_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p3",
+            "security_handbook.pdf:p1",
+            "q2_financials.pdf:p1"
+          ],
+          "relevant_keys": [
+            "q2_financials.pdf:p2",
+            "security_handbook.pdf:p1",
+            "security_handbook.pdf:p3"
+          ],
+          "precision_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 0.6
+          },
+          "recall_at_k": {
+            "1": 0.3333,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_rate_at_k": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "ndcg_at_k": {
+            "1": 1.0,
+            "3": 0.9514,
+            "5": 0.9514
+          },
+          "mrr": 1.0,
+          "latency_ms": 3.588
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Minimal pinned runtime dependencies for DocChat Streamlit frontend (Python 3.12, ARM64 + AMD64)
+# Zero ML/PyTorch/FAISS/DB dependencies — talks strictly to FastAPI over HTTP/SSE.
+streamlit==1.69.0
+httpx==0.29.0
+pydantic==2.14.4
+pyyaml==6.0.5

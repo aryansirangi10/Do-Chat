@@ -1,0 +1,420 @@
+{
+  "run_id": "rag_5d6eac57",
+  "run_type": "rag_evaluation",
+  "data_origin": "synthetic_golden_dataset",
+  "llm_mode": "deterministic_oracle",
+  "judge_mode": "disabled",
+  "dataset_version": "synthetic_golden_v1.0",
+  "dataset_checksum_sha256": "a98e7b9c9fea18b36ce744ef9b0463446ad7e2f30375e51f2e7632307d9ce9ba",
+  "qa_count": 12,
+  "embedder_model": "deterministic_hash_384",
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "timestamp_utc": "2026-12-22T14:39:16.659814+00:00"
+  },
+  "config_snapshot": {
+    "dataset": {
+      "version": "synthetic_golden_v1.0",
+      "origin": "synthetic_authored_for_evaluation",
+      "sample_documents_dir": "evaluation/datasets/sample_documents",
+      "golden_qa_path": "evaluation/datasets/golden_qa.jsonl",
+      "retrieval_ground_truth_path": "evaluation/datasets/retrieval_ground_truth.jsonl"
+    },
+    "reproducibility": {
+      "random_seed": 42,
+      "workspace_id": "ws_eval_synthetic"
+    },
+    "retrieval": {
+      "top_k": 5,
+      "k_values": [
+        1,
+        3,
+        5
+      ],
+      "rrf_k": 60,
+      "dense_weight": 0.6,
+      "bm25_weight": 0.4,
+      "embedder": "deterministic_tfidf_384",
+      "embedding_dimension": 384,
+      "enable_postgres_comparison": true,
+      "postgres_url_env": "DOCHAT_TEST_DB_URL",
+      "default_postgres_url": "postgresql+psycopg://dochat:dochat_dev_password@127.0.0.1:5433/dochat"
+    },
+    "rag": {
+      "llm_mode": "deterministic_oracle",
+      "judge_mode": "disabled",
+      "max_retrieval_retries": 2,
+      "max_generation_retries": 1
+    },
+    "benchmark": {
+      "iterations": 20,
+      "warmup_iterations": 3
+    },
+    "output": {
+      "reports_dir": "evaluation/reports"
+    }
+  },
+  "aggregate": {
+    "deterministic": {
+      "faithfulness_lexical": 0.8667,
+      "answer_relevancy_lexical": 0.4687,
+      "context_relevancy_lexical": 0.4356,
+      "fact_completeness": 0.9667
+    },
+    "citations": {
+      "citation_correctness": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    },
+    "llm_judge": {
+      "status": "not_measured",
+      "faithfulness": null,
+      "answer_relevancy": null,
+      "failed_calls": 0
+    },
+    "latency": {
+      "count": 12,
+      "mean_ms": 5.612,
+      "median_ms": 0.421,
+      "p95_ms": 62.594,
+      "min_ms": 0.39,
+      "max_ms": 62.594,
+      "throughput_ops_per_sec": 178.19
+    }
+  },
+  "per_item": [
+    {
+      "qa_id": "qa_01",
+      "category": "direct_factual",
+      "unanswerable": false,
+      "latency_ms": 62.594,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 1.0,
+        "answer_relevancy_lexical": 0.0,
+        "context_relevancy_lexical": 0.0,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_02",
+      "category": "direct_factual",
+      "unanswerable": false,
+      "latency_ms": 0.561,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 1.0,
+        "answer_relevancy_lexical": 0.6667,
+        "context_relevancy_lexical": 0.6667,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_03",
+      "category": "multi_page",
+      "unanswerable": false,
+      "latency_ms": 0.471,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 0.8571,
+        "answer_relevancy_lexical": 0.125,
+        "context_relevancy_lexical": 0.625,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_04",
+      "category": "table",
+      "unanswerable": false,
+      "latency_ms": 0.428,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 0.7273,
+        "answer_relevancy_lexical": 0.5,
+        "context_relevancy_lexical": 0.6667,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_05",
+      "category": "table",
+      "unanswerable": false,
+      "latency_ms": 0.422,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 0.8889,
+        "answer_relevancy_lexical": 0.6,
+        "context_relevancy_lexical": 0.8,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_06",
+      "category": "direct_factual",
+      "unanswerable": false,
+      "latency_ms": 0.409,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 0.9231,
+        "answer_relevancy_lexical": 0.6,
+        "context_relevancy_lexical": 0.8,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_07",
+      "category": "multi_chunk",
+      "unanswerable": false,
+      "latency_ms": 0.428,
+      "deterministic": {
+        "fact_completeness": 0.6667,
+        "faithfulness_lexical": 0.8667,
+        "answer_relevancy_lexical": 0.2222,
+        "context_relevancy_lexical": 0.2222,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_08",
+      "category": "multi_pdf",
+      "unanswerable": false,
+      "latency_ms": 0.42,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 0.6471,
+        "answer_relevancy_lexical": 0.2857,
+        "context_relevancy_lexical": 0.5714,
+        "refusal_correct": true,
+        "hallucination_indicators": [
+          "unsupported_number:18"
+        ],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 0.5,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": [
+          "[q2_financials.pdf, p. 2]"
+        ]
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_09",
+      "category": "ambiguous",
+      "unanswerable": false,
+      "latency_ms": 0.418,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 0.6154,
+        "answer_relevancy_lexical": 0.5,
+        "context_relevancy_lexical": 0.5,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 0.5,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": [
+          "[q2_financials.pdf, p. 1]"
+        ]
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_10",
+      "category": "citation_verification",
+      "unanswerable": false,
+      "latency_ms": 0.409,
+      "deterministic": {
+        "fact_completeness": 1.0,
+        "faithfulness_lexical": 0.875,
+        "answer_relevancy_lexical": 0.125,
+        "context_relevancy_lexical": 0.375,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_11",
+      "category": "unanswerable",
+      "unanswerable": true,
+      "latency_ms": 0.395,
+      "deterministic": {
+        "fact_completeness": null,
+        "faithfulness_lexical": 1.0,
+        "answer_relevancy_lexical": 1.0,
+        "context_relevancy_lexical": 0.0,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    },
+    {
+      "qa_id": "qa_12",
+      "category": "unanswerable",
+      "unanswerable": true,
+      "latency_ms": 0.39,
+      "deterministic": {
+        "fact_completeness": null,
+        "faithfulness_lexical": 1.0,
+        "answer_relevancy_lexical": 1.0,
+        "context_relevancy_lexical": 0.0,
+        "refusal_correct": true,
+        "hallucination_indicators": [],
+        "metric_type": "deterministic_lexical"
+      },
+      "citations": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_correctness": 1.0,
+        "source_accuracy": 1.0,
+        "page_accuracy": 1.0,
+        "context_consistency": 1.0,
+        "invalid_citations": [],
+        "missing_citations": [],
+        "unsupported_citations": []
+      },
+      "llm_judge": null
+    }
+  ]
+}

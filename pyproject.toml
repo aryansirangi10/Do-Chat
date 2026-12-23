@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dochat"
+version = "0.8.0"
+description = "Enterprise Agentic RAG Knowledge Intelligence Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0.1,<2.0",
+    "pydantic>=2.9.0,<3.0",
+    "pydantic-settings>=2.6.0,<3.0",
+    "numpy>=1.26.0,<3.0",
+    "pypdf>=5.1.0,<7.0",
+    "pdfplumber>=0.11.4,<0.13",
+    "rank-bm25>=0.2.2,<0.3",
+    "faiss-cpu>=1.9.0,<2.0",
+    "sentence-transformers>=3.3.0,<6.0",
+    "tiktoken>=0.8.0,<1.0",
+    "langchain-core>=0.3.0,<2.0",
+    "langchain-text-splitters>=0.3.0,<2.0",
+    "langgraph>=0.4.0,<2.0",
+    "langchain-google-genai>=2.0.0,<5.0",
+    "fastapi>=0.115.0,<1.0",
+    "uvicorn[standard]>=0.32.0,<1.0",
+    "python-multipart>=0.0.12,<1.0",
+    "sqlalchemy>=2.0.36,<3.0",
+    "psycopg[binary]>=3.2.0,<4.0",
+    "pgvector>=0.3.6,<1.0",
+    "alembic>=1.14.0,<2.0",
+    "argon2-cffi>=23.1.0,<26.0",
+    "pyjwt>=2.9.0,<3.0",
+    "streamlit>=1.40.0,<2.0",
+    "pyyaml>=6.0.2,<7.0",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "pytesseract>=0.3.13,<0.4",
+    "pdf2image>=1.17.0,<2.0",
+]
+dev = [
+    "pytest>=8.3.0,<10.0",
+    "pytest-cov>=6.0.0,<8.0",
+    "ruff>=0.8.0,<1.0",
+    "fpdf2>=2.8.0,<3.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --strict-markers --tb=short"
+markers = [
+    "postgres: integration tests requiring a live PostgreSQL + pgvector instance",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["backend", "frontend", "evaluation", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"frontend/app.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "frontend", "evaluation", "tests"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.File",
+    "backend.app.dependencies.auth.require_permission",
+]

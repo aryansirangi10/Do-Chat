@@ -1,0 +1,31 @@
+name: Live Gemini Evaluation (Manual)
+
+# Explicitly triggered only — paid Gemini API calls never run on normal pushes/PRs.
+on:
+  workflow_dispatch:
+
+jobs:
+  live-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv pip install --system -e ".[dev]"
+      - name: Build sample PDFs
+        run: python -m evaluation.datasets.build_sample_pdfs
+      - name: Run live Gemini RAG & judge evaluation
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          DOCHAT_RAG_LLM_MODE: live_gemini
+          DOCHAT_JUDGE_MODE: live_gemini
+        run: |
+          python -c "import yaml; c=yaml.safe_load(open('evaluation/configs/evaluation.yaml')); c['rag']['llm_mode']='live_gemini'; c['rag']['judge_mode']='live_gemini'; yaml.safe_dump(c, open('/tmp/eval_live.yaml','w'))"
+          python -m evaluation.runners.rag_runner --config /tmp/eval_live.yaml
+      - name: Upload evaluation report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-rag-evaluation-report
+          path: evaluation/reports/

@@ -1,0 +1,17 @@
+# Technical Decisions & Architecture Trade-offs
+
+Summary of key engineering decisions made across Stages 1–10, alternatives considered, and known trade-offs.
+
+| Decision | Chosen Approach | Alternative Considered | Why Chosen / Trade-off |
+|---|---|---|---|
+| **Overall topology** | Modular monolith (`FastAPI` + `Streamlit` + `PostgreSQL`) | Microservices (separate ingest, auth, RAG, chat services) | Avoids distributed tracing/transaction overhead for a single-team platform while keeping strict `Protocol` seams for future extraction. |
+| **Vector store** | `VectorStoreProtocol` with `PgVectorStore` (prod) + `FAISSVectorStore` (local/test) | FAISS-only or external managed vector DB (Pinecone/Qdrant) | PostgreSQL + `pgvector` keeps relational metadata, FTS, RLS, and vectors inside one ACID transaction boundary with zero extra infra. Trade-off: lower raw QPS than specialized ANN clusters at massive scale. |
+| **Hybrid fusion** | Weighted Reciprocal Rank Fusion (`rrf_k=60`, `dense=0.6`, `lexical=0.4`) | Linear score blending | RRF is rank-based and immune to incompatible raw scales (cosine similarity vs BM25/`ts_rank`). |
+| **Lexical search in Postgres** | Persisted generated `TSVECTOR` + GIN index (`websearch_to_tsquery`) | Custom BM25 extension (`pg_bm25`) | Zero extra Postgres extensions beyond `pgvector`. Trade-off: `websearch_to_tsquery` ANDs terms and hurts recall on long queries (proven in Stage 8: `0.2000` MRR alone vs `0.9500` hybrid RRF). |
+| **Agent orchestration** | Typed 9-node conditional LangGraph workflow | Linear LangChain LCEL chain | Supports bounded query rewriting, relevance grading, grounding/citation validation loops, and deterministic fallback nodes. Trade-off: higher latency and code complexity. |
+| **Streaming semantics** | SSE node `progress` events → verified `citations` + `answer` | Token-by-token raw LLM streaming | Prevents leaking hallucinated, ungrounded, or prompt-injected draft tokens before Stage 3 verification completes. Trade-off: higher time-to-first-answer-token. |
+| **Password & JWT auth** | Argon2id + PyJWT (`HS256`, 15m access) + SHA-256 hashed refresh-token rotation | bcrypt + stateless long-lived JWT / OAuth-only | Argon2id resists GPU cracking; short-lived access + revocable refresh families detect token reuse immediately. Trade-off: `HS256` assumes single-service monolith; move to `RS256`/`EdDSA` for multi-service consumers. |
+| **Binary PDF storage** | `ObjectStorageProtocol` (`LocalFileObjectStorage` on named volume) | Storing PDFs as `BYTEA` blobs in PostgreSQL | Keeps DB backups fast and memory lean while preserving an S3/GCS drop-in seam. Trade-off: local volume is single-node only until replaced by S3/GCS. |
+| **Rate limiting** | `RateLimiterProtocol` with in-memory sliding window | Redis from day 1 | Keeps local dev zero-dependency. Trade-off: per-process only; must swap to Redis before running >1 backend replica. |
+| **Migrations** | One-shot Compose `migrate` service running `alembic upgrade head` | Auto-running `create_all()` or migrations inside `backend` startup | Prevents race conditions across replicas and enforces reversible schema history. |
+| **Evaluation honesty** | Separate deterministic/hash metrics from live Gemini LLM judge | Mixing fake/synthetic scores with live claims | Keeps regressions reproducible in free CI while honestly labeling live Gemini quality as "Not measured" without an API key. |

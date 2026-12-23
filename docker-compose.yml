@@ -1,0 +1,154 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: dochat-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+    volumes:
+      - dochat_pgdata:/var/lib/postgresql/data
+    networks:
+      - dochat_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      DOCHAT_DB_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      DOCHAT_DB_EMBEDDING_DIMENSION: ${DOCHAT_DB_EMBEDDING_DIMENSION:-384}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - dochat_internal
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: dochat-backend
+    restart: unless-stopped
+    environment:
+      DOCHAT_API_ENVIRONMENT: ${DOCHAT_API_ENVIRONMENT:-production}
+      DOCHAT_API_STRICT_STARTUP: ${DOCHAT_API_STRICT_STARTUP:-true}
+      DOCHAT_API_DEBUG: "false"
+      DOCHAT_API_CORS_ORIGINS: ${DOCHAT_API_CORS_ORIGINS:-["http://localhost:8501","http://127.0.0.1:8501"]}
+      DOCHAT_API_MAX_REQUEST_BODY_BYTES: ${DOCHAT_API_MAX_REQUEST_BODY_BYTES:-31457280}
+      DOCHAT_API_RATE_LIMIT_ENABLED: ${DOCHAT_API_RATE_LIMIT_ENABLED:-true}
+      DOCHAT_API_RATE_LIMIT_REQUESTS: ${DOCHAT_API_RATE_LIMIT_REQUESTS:-60}
+      DOCHAT_API_RATE_LIMIT_WINDOW_SECONDS: ${DOCHAT_API_RATE_LIMIT_WINDOW_SECONDS:-60}
+      DOCHAT_AUTH_ENABLED: "true"
+      DOCHAT_AUTH_JWT_SECRET_KEY: ${DOCHAT_AUTH_JWT_SECRET_KEY:?Set DOCHAT_AUTH_JWT_SECRET_KEY (>=32 chars) in .env}
+      DOCHAT_AUTH_JWT_ALGORITHM: ${DOCHAT_AUTH_JWT_ALGORITHM:-HS256}
+      DOCHAT_AUTH_JWT_ISSUER: ${DOCHAT_AUTH_JWT_ISSUER:-dochat-api}
+      DOCHAT_AUTH_JWT_AUDIENCE: ${DOCHAT_AUTH_JWT_AUDIENCE:-dochat-client}
+      DOCHAT_AUTH_ACCESS_TOKEN_TTL_MINUTES: ${DOCHAT_AUTH_ACCESS_TOKEN_TTL_MINUTES:-15}
+      DOCHAT_AUTH_REFRESH_TOKEN_TTL_DAYS: ${DOCHAT_AUTH_REFRESH_TOKEN_TTL_DAYS:-7}
+      DOCHAT_DB_ENABLED: "true"
+      DOCHAT_DB_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      DOCHAT_DB_POOL_SIZE: ${DOCHAT_DB_POOL_SIZE:-5}
+      DOCHAT_DB_MAX_OVERFLOW: ${DOCHAT_DB_MAX_OVERFLOW:-10}
+      DOCHAT_DB_EMBEDDING_DIMENSION: ${DOCHAT_DB_EMBEDDING_DIMENSION:-384}
+      DOCHAT_DB_ENABLE_RLS_CONTEXT: ${DOCHAT_DB_ENABLE_RLS_CONTEXT:-true}
+      DOCHAT_DB_OBJECT_STORAGE_DIR: /app/data/uploads
+      DOCHAT_EMBEDDING_MODEL_NAME: ${DOCHAT_EMBEDDING_MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
+      DOCHAT_ENABLE_RERANKING: ${DOCHAT_ENABLE_RERANKING:-true}
+      DOCHAT_RERANKER_MODEL_NAME: ${DOCHAT_RERANKER_MODEL_NAME:-cross-encoder/ms-marco-MiniLM-L-6-v2}
+      DOCHAT_MAX_CONTEXT_TOKENS: ${DOCHAT_MAX_CONTEXT_TOKENS:-3000}
+      DOCHAT_LOG_LEVEL: ${DOCHAT_LOG_LEVEL:-INFO}
+      DOCHAT_LOG_FORMAT: ${DOCHAT_LOG_FORMAT:-json}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+    # Bind strictly to loopback by default; place behind a TLS reverse proxy in production.
+    ports:
+      - "${BACKEND_BIND_HOST:-127.0.0.1}:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - dochat_uploads:/app/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - dochat_internal
+    read_only: true
+    tmpfs:
+      - /tmp:size=512M
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: dochat-frontend
+    restart: unless-stopped
+    environment:
+      DOCHAT_API_BASE_URL: http://backend:8000
+      DOCHAT_FRONTEND_MAX_UPLOAD_MB: ${DOCHAT_FRONTEND_MAX_UPLOAD_MB:-25}
+    ports:
+      - "${FRONTEND_BIND_HOST:-127.0.0.1}:${FRONTEND_PORT:-8501}:8501"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - dochat_internal
+    read_only: true
+    tmpfs:
+      - /tmp:size=128M
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15s
+      retries: 6
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+networks:
+  dochat_internal:
+    driver: bridge
+
+volumes:
+  dochat_pgdata:
+  dochat_uploads:

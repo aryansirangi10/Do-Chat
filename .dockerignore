@@ -1,0 +1,35 @@
+# Ignore everything not needed in backend/frontend container build contexts.
+.git/
+.github/
+.venv/
+venv/
+env/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+data/
+faiss_index/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
+tests/
+docs/
+# Legacy root prototype files not used by containerized app
+app.py
+langgraph_agent.py
+rag_utils.py
+vector_store.py
+style.css
+evaluation/datasets/
+evaluation/metrics/
+evaluation/runners/

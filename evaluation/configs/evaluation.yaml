@@ -1,0 +1,40 @@
+# DocChat Reproducible Evaluation Configuration
+# All generated datasets are explicitly SYNTHETIC (never real customer data).
+
+dataset:
+  version: "synthetic_golden_v1.0"
+  origin: "synthetic_authored_for_evaluation"
+  sample_documents_dir: "evaluation/datasets/sample_documents"
+  golden_qa_path: "evaluation/datasets/golden_qa.jsonl"
+  retrieval_ground_truth_path: "evaluation/datasets/retrieval_ground_truth.jsonl"
+
+reproducibility:
+  random_seed: 42
+  workspace_id: "ws_eval_synthetic"
+
+retrieval:
+  top_k: 5
+  k_values: [1, 3, 5]
+  rrf_k: 60
+  dense_weight: 0.6
+  bm25_weight: 0.4
+  # embedder: "deterministic_tfidf_384" (offline CI-safe) | "huggingface" (neural all-MiniLM-L6-v2)
+  embedder: "deterministic_tfidf_384"
+  embedding_dimension: 384
+  enable_postgres_comparison: true
+  postgres_url_env: "DOCHAT_TEST_DB_URL"
+  default_postgres_url: "postgresql+psycopg://dochat:dochat_dev_password@127.0.0.1:5433/dochat"
+
+rag:
+  # llm_mode: "deterministic_oracle" (offline CI-safe) | "live_gemini" (requires GOOGLE_API_KEY)
+  llm_mode: "deterministic_oracle"
+  judge_mode: "disabled" # "disabled" | "live_gemini" | "fake"
+  max_retrieval_retries: 2
+  max_generation_retries: 1
+
+benchmark:
+  iterations: 20
+  warmup_iterations: 3
+
+output:
+  reports_dir: "evaluation/reports"

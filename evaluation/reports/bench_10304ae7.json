@@ -1,0 +1,94 @@
+{
+  "run_id": "bench_10304ae7",
+  "run_type": "performance_benchmark",
+  "dataset_version": "synthetic_golden_v1.0",
+  "chunk_count": 9,
+  "iterations": 20,
+  "warmup_iterations": 3,
+  "embedder_model": "deterministic_hash_384",
+  "embedding_dimension": 384,
+  "postgres_status": "measured_live_postgres_pgvector",
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "timestamp_utc": "2026-12-22T14:39:17.694995+00:00"
+  },
+  "ingestion": {
+    "pdf_count": 3.0,
+    "chunk_count": 9.0,
+    "extraction_ms": 200.126,
+    "chunking_ms": 0.619,
+    "total_ingest_ms": 201.02,
+    "peak_memory_kib": 7445.05,
+    "embedding_total_ms": 3.866,
+    "embedding_peak_memory_kib": 114.08
+  },
+  "benchmarks": {
+    "faiss_vector_search": {
+      "count": 20,
+      "mean_ms": 0.036,
+      "median_ms": 0.036,
+      "p95_ms": 0.038,
+      "min_ms": 0.035,
+      "max_ms": 0.041,
+      "throughput_ops_per_sec": 27447.45
+    },
+    "bm25_lexical_search": {
+      "count": 20,
+      "mean_ms": 0.036,
+      "median_ms": 0.036,
+      "p95_ms": 0.037,
+      "min_ms": 0.035,
+      "max_ms": 0.038,
+      "throughput_ops_per_sec": 27884.42
+    },
+    "hybrid_faiss_bm25": {
+      "count": 20,
+      "mean_ms": 0.196,
+      "median_ms": 0.191,
+      "p95_ms": 0.22,
+      "min_ms": 0.184,
+      "max_ms": 0.252,
+      "throughput_ops_per_sec": 5089.65
+    },
+    "hybrid_faiss_bm25_rerank": {
+      "count": 20,
+      "mean_ms": 0.256,
+      "median_ms": 0.256,
+      "p95_ms": 0.258,
+      "min_ms": 0.253,
+      "max_ms": 0.259,
+      "throughput_ops_per_sec": 3903.8
+    },
+    "pgvector_cosine_search": {
+      "count": 20,
+      "mean_ms": 1.405,
+      "median_ms": 1.357,
+      "p95_ms": 1.674,
+      "min_ms": 1.269,
+      "max_ms": 1.695,
+      "throughput_ops_per_sec": 711.58
+    },
+    "postgres_fts_search": {
+      "count": 20,
+      "mean_ms": 0.981,
+      "median_ms": 0.953,
+      "p95_ms": 1.093,
+      "min_ms": 0.893,
+      "max_ms": 1.22,
+      "throughput_ops_per_sec": 1019.5
+    },
+    "hybrid_pgvector_fts": {
+      "count": 20,
+      "mean_ms": 2.584,
+      "median_ms": 2.456,
+      "p95_ms": 3.323,
+      "min_ms": 2.375,
+      "max_ms": 3.364,
+      "throughput_ops_per_sec": 386.97
+    }
+  },
+  "caveat": "Measured on a small synthetic corpus (3 PDFs). Do not extrapolate absolute superiority between FAISS and pgvector without large-scale production load testing."
+}
