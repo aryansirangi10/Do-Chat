@@ -111,7 +111,7 @@ class AgentConfig(BaseSettings):
     )
 
     # Gemini model settings (API key read from GOOGLE_API_KEY or DOCHAT_AGENT_GOOGLE_API_KEY)
-    gemini_model: str = Field(default="gemini-2.5-flash")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite")
     temperature: float = Field(default=0.1, ge=0.0, le=2.0)
     max_output_tokens: int = Field(default=1024, ge=64, le=8192)
     request_timeout_seconds: float = Field(default=30.0, gt=0.0, le=300.0)

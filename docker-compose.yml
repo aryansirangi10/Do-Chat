@@ -80,6 +80,7 @@ services:
       DOCHAT_MAX_CONTEXT_TOKENS: ${DOCHAT_MAX_CONTEXT_TOKENS:-3000}
       DOCHAT_LOG_LEVEL: ${DOCHAT_LOG_LEVEL:-INFO}
       DOCHAT_LOG_FORMAT: ${DOCHAT_LOG_FORMAT:-json}
+      DOCHAT_AGENT_GEMINI_MODEL: ${DOCHAT_AGENT_GEMINI_MODEL:-gemini-3.5-flash-lite}
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
     # Bind strictly to loopback by default; place behind a TLS reverse proxy in production.
     ports:
