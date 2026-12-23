@@ -12,6 +12,7 @@ import pytest
 from fastapi import Request
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select, text
+from sqlalchemy.engine import make_url
 
 from backend.app.agent.graph import AgentWorkflow
 from backend.app.agent.models import ChatMessage, ConversationState
@@ -398,11 +399,12 @@ def test_postgres_row_level_security_blocks_cross_tenant_reads(pg_db: DatabaseMa
         conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {role_name}"))
         conn.execute(text(f"GRANT SELECT ON document_chunks TO {role_name}"))
 
-    rls_url = TEST_DB_URL.replace("dochat:dochat_dev_password", f"{role_name}:rls_test_pw")
+    rls_url = make_url(TEST_DB_URL).set(username=role_name, password="rls_test_pw")
     rls_engine = create_engine(rls_url)
     try:
         alpha_uuid = str(coerce_uuid("ws_alpha", scope="workspace"))
         with rls_engine.begin() as conn:
+            assert conn.execute(text("SELECT current_user")).scalar_one() == role_name
             # Unfiltered SELECT with NO WHERE clause must return 0 rows without workspace GUC.
             assert conn.execute(text("SELECT chunk_key FROM document_chunks")).scalars().all() == []
             # Setting app.current_workspace_id reveals ONLY ws_alpha rows.

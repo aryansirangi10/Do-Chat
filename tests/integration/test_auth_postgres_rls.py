@@ -7,6 +7,7 @@ from collections.abc import Iterator
 
 import pytest
 from sqlalchemy import create_engine, select, text
+from sqlalchemy.engine import make_url
 
 from backend.app.core.auth_security import Argon2PasswordHasher, JWTService
 from backend.app.core.config import AuthConfig, DatabaseConfig
@@ -124,9 +125,11 @@ def test_postgres_memberships_rls_enforced_with_non_superuser_role(pg_auth_db: D
         conn.execute(text(f"GRANT USAGE ON SCHEMA public TO {role_name}"))
         conn.execute(text(f"GRANT SELECT ON workspace_memberships TO {role_name}"))
 
-    rls_engine = create_engine(TEST_DB_URL.replace("dochat:dochat_dev_password", f"{role_name}:rls_auth_pw"))
+    rls_url = make_url(TEST_DB_URL).set(username=role_name, password="rls_auth_pw")
+    rls_engine = create_engine(rls_url)
     try:
         with rls_engine.begin() as conn:
+            assert conn.execute(text("SELECT current_user")).scalar_one() == role_name
             # No workspace or user GUC -> 0 rows visible.
             assert conn.execute(text("SELECT user_id FROM workspace_memberships")).scalars().all() == []
             # Setting workspace GUC to WS1 exposes ONLY WS1 membership.
