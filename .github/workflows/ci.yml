@@ -37,7 +37,10 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - name: Install dependencies
-        run: uv pip install --system -e ".[dev,ocr]"
+        run: |
+          uv venv --python 3.12 .venv
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          uv pip install --python .venv/bin/python --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev,ocr]"
       - name: Run Ruff lint
         run: ruff check backend frontend evaluation tests
       - name: Validate Alembic migrations (upgrade/downgrade/upgrade)

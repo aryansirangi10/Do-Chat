@@ -13,7 +13,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: uv pip install --system -e ".[dev]"
+        run: |
+          uv venv --python 3.12 .venv
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+          uv pip install --python .venv/bin/python --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev]"
       - name: Build sample PDFs
         run: python -m evaluation.datasets.build_sample_pdfs
       - name: Run live Gemini RAG & judge evaluation
