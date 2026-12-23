@@ -77,7 +77,7 @@ jobs:
           DOCHAT_AUTH_JWT_SECRET_KEY: ci_only_placeholder_secret_with_at_least_32_characters
         run: docker compose config --quiet
       - name: Build backend image
-        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
         with:
           context: .
           file: backend/Dockerfile
@@ -87,7 +87,7 @@ jobs:
           cache-from: type=gha,scope=backend
           cache-to: type=gha,mode=max,scope=backend
       - name: Build frontend image
-        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
         with:
           context: .
           file: frontend/Dockerfile
@@ -128,10 +128,10 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@29109295f81e9208d7d86ff1c6c12d2833863392 # v3.6.0
       - uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
       - name: Publish backend (linux/amd64,linux/arm64)
-        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
         with:
           context: .
           file: backend/Dockerfile
@@ -141,7 +141,7 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/dochat-backend:${{ github.sha }}
             ghcr.io/${{ github.repository_owner }}/dochat-backend:${{ github.ref_name }}
       - name: Publish frontend (linux/amd64,linux/arm64)
-        uses: docker/build-push-action@263435318d21b8e681c14492fe198d369a7d3493 # v6.18.0
+        uses: docker/build-push-action@263435318d21b8e681c14492fe198d362a7d2c83 # v6.18.0
         with:
           context: .
           file: frontend/Dockerfile
